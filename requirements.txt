@@ -1,0 +1,3 @@
+# NB00: Python standard library only.
+# Jupyter or Colab supplies the notebook runtime.
+# Modeling dependencies will be pinned in NB01.
