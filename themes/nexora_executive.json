@@ -1,0 +1,14 @@
+{
+  "name": "NEXORA Financial",
+  "dataColors": [
+    "#155EEF",
+    "#18BCEB",
+    "#19BFA5",
+    "#F2A93B",
+    "#8B5CF6",
+    "#FB7185"
+  ],
+  "background": "#071426",
+  "foreground": "#EAF1FA",
+  "tableAccent": "#18BCEB"
+}
