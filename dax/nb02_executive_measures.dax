@@ -1,0 +1,25 @@
+// Create each measure separately in Power BI Desktop. Table names must match CSV basenames.
+// A common cutoff from the date dimension avoids segment-specific reporting dates.
+Reporting Cutoff =
+CALCULATE(MAX(dim_date[date_key]), KEEPFILTERS(dim_date[is_month_end] = TRUE()))
+
+Outstanding Balance =
+VAR CutoffKey = [Reporting Cutoff]
+RETURN IF(NOT ISBLANK(CutoffKey), COALESCE(CALCULATE(SUM(fact_executive_monthly[closing_principal_mxn]), KEEPFILTERS(dim_date[date_key] = CutoffKey)), 0))
+
+90+ DPD Balance =
+VAR CutoffKey = [Reporting Cutoff]
+RETURN IF(NOT ISBLANK(CutoffKey), COALESCE(CALCULATE(SUM(fact_executive_monthly[dpd90_balance_mxn]), KEEPFILTERS(dim_date[date_key] = CutoffKey)), 0))
+
+90+ DPD Ratio = DIVIDE([90+ DPD Balance], [Outstanding Balance])
+
+Active Loans =
+VAR CutoffKey = [Reporting Cutoff]
+RETURN IF(NOT ISBLANK(CutoffKey), COALESCE(CALCULATE(SUM(fact_executive_monthly[active_loan_count]), KEEPFILTERS(dim_date[date_key] = CutoffKey)), 0))
+
+Originated Loans = SUM(fact_executive_monthly[originated_loan_count])
+Observed New Defaults = SUM(fact_executive_monthly[new_default_count])
+Disbursed MXN = SUM(fact_executive_monthly[disbursement_mxn])
+Principal Paid MXN = SUM(fact_executive_monthly[principal_paid_mxn])
+Interest Paid MXN = SUM(fact_executive_monthly[interest_paid_mxn])
+Principal Writeoffs MXN = SUM(fact_executive_monthly[principal_writeoff_mxn])
