@@ -1,0 +1,309 @@
+{
+  "checks": [
+    {
+      "status": "PASS",
+      "test": "dim_date: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_product: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_geography: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_scenario: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_customer: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_loan: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_loan: FK ['customer_id'] -> dim_customer"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_loan: FK ['product_id'] -> dim_product"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_loan: FK ['geography_id'] -> dim_geography"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_loan: FK ['origination_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_monthly_performance: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_monthly_performance: FK ['customer_id'] -> dim_customer"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_monthly_performance: FK ['product_id'] -> dim_product"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_monthly_performance: FK ['geography_id'] -> dim_geography"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_monthly_performance: FK ['origination_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_monthly_performance: FK ['loan_id'] -> fact_loan"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_monthly_performance: FK ['reporting_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_macro_monthly: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_macro_monthly: FK ['reporting_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: FK ['customer_id'] -> dim_customer"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: FK ['product_id'] -> dim_product"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: FK ['geography_id'] -> dim_geography"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: FK ['origination_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: FK ['loan_id'] -> fact_loan"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: FK ['reporting_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_risk_estimate: FK ['loan_id', 'reporting_date_key'] -> fact_monthly_performance"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: unique fields and valid PK"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['customer_id'] -> dim_customer"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['product_id'] -> dim_product"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['geography_id'] -> dim_geography"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['origination_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['loan_id'] -> fact_loan"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['reporting_date_key'] -> dim_date"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['scenario_id'] -> dim_scenario"
+    },
+    {
+      "status": "PASS",
+      "test": "fact_stress: FK ['loan_id', 'reporting_date_key', 'model_version'] -> fact_risk_estimate"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_date: reference PK unique"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_date: exact field names"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_product: reference PK unique"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_product: exact field names"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_geography: reference PK unique"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_geography: exact field names"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_scenario: reference PK unique"
+    },
+    {
+      "status": "PASS",
+      "test": "dim_scenario: exact field names"
+    },
+    {
+      "status": "PASS",
+      "test": "Calendar continuous and 36 month ends"
+    },
+    {
+      "status": "PASS",
+      "test": "32 unique states"
+    },
+    {
+      "status": "PASS",
+      "test": "Product mix aligned"
+    },
+    {
+      "status": "PASS",
+      "test": "Scenario baseline neutral"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_customer -> fact_loan"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_product -> fact_loan"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_geography -> fact_loan"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_origination_date -> fact_loan"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_customer -> fact_monthly_performance"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_product -> fact_monthly_performance"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_geography -> fact_monthly_performance"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_origination_date -> fact_monthly_performance"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_reporting_date -> fact_monthly_performance"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_customer -> fact_risk_estimate"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_product -> fact_risk_estimate"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_geography -> fact_risk_estimate"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_origination_date -> fact_risk_estimate"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_reporting_date -> fact_risk_estimate"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_customer -> fact_stress"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_product -> fact_stress"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_geography -> fact_stress"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_origination_date -> fact_stress"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_reporting_date -> fact_stress"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_reporting_date -> fact_macro_monthly"
+    },
+    {
+      "status": "PASS",
+      "test": "BI dim_scenario -> fact_stress"
+    },
+    {
+      "status": "PASS",
+      "test": "No duplicate semantic relationships"
+    },
+    {
+      "status": "PASS",
+      "test": "EL numerical identity"
+    },
+    {
+      "status": "PASS",
+      "test": "Stress numerical identity"
+    },
+    {
+      "status": "PASS",
+      "test": "Zero-rate amortization"
+    },
+    {
+      "status": "PASS",
+      "test": "Stress clipping"
+    }
+  ],
+  "failed": 0,
+  "passed": 74,
+  "pending": [
+    "NB01 fact data integrity",
+    "NB03 temporal model validation",
+    "NB06 Power BI runtime validation",
+    "PostgreSQL execution"
+  ],
+  "scope": "reference dimensions, contracts, relationships and formula examples only"
+}

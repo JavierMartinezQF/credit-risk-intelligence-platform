@@ -1,0 +1,32 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    ".gitignore": "7b372ea239d312ce74a5a4c38fb6f5ee9733af2aec5650b5075ddaf337fe9058",
+    "README.md": "b51933c31bd0169ec686f7f229054852595c84c8141417adb50ef965c1abd9eb",
+    "assets/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "config/data_contracts.json": "faf3967d55bf5c1588f11f33e1d9dff24ec877dd8b47cf9883d681a16217c9e6",
+    "config/project_config.json": "cb385670cbbe3e04dd91fc0181c652c3898e37179e611a64541bb435de38cbdf",
+    "data/exports/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "data/processed/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "data/raw/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "data/reference/dim_date.csv": "489ee224bad8ba55af3c6af113ad73f5ed8adb2953ea903c7028a6dedfbce48f",
+    "data/reference/dim_geography.csv": "e4dfa9bb6bb30440795a03b6d5f24d6ef1402eb989705dda33287f683298d1b1",
+    "data/reference/dim_product.csv": "a978adc63bc815db6626c105780b7cf4ecd6525e66fdc2ca157d539d2045f80a",
+    "data/reference/dim_scenario.csv": "d50f26f21855cdecb19b867ca56cdfcda851bc7f365724915c894099b16b445b",
+    "dax/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "docs/architecture.md": "2c2601c70914a5a61756365db6c2bd476fae96a6786dfed5c5b62922bd3d9b3e",
+    "docs/data_dictionary.csv": "9952c190a2fadd7b7b29483ee6d1436881f78a69c5b0c59f1cf941c712266909",
+    "docs/powerbi_relationships.csv": "3681d96acfdfe0016cab4a2fd6e2f2912e215acce578b03a5856587a089b0a60",
+    "docs/roadmap.md": "45d499f52d577f801715984e6f6daf515b60d113737d75f518bc09c1f7adc368",
+    "notebooks/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "powerbi/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "reports/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "reports/nb00_validation.json": "b81ed78655d32bb65e591af65b5cf89e2b61fab8e130df818da91f1d91a3456f",
+    "requirements.txt": "4291dfaa2208ebb69d73fac203e7f3ad324c67d9efcf18624498e048da5bd5ad",
+    "sql/001_create_schema.sql": "70702a0b0576fc68b1777b6e6d5bea0d878d7bb9b23431fafb9d662ab06a335c",
+    "src/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "tests/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "themes/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,84 @@
+table,grain,stage,primary_key,name,sql_type,required,definition
+dim_date,One calendar day,NB00,True,date_key,INTEGER,True,Calendar key YYYYMMDD
+dim_date,One calendar day,NB00,False,full_date,DATE,True,Calendar day
+dim_date,One calendar day,NB00,False,year,INTEGER,True,Calendar year
+dim_date,One calendar day,NB00,False,month,INTEGER,True,Month 1 to 12
+dim_date,One calendar day,NB00,False,quarter,INTEGER,True,Quarter 1 to 4
+dim_date,One calendar day,NB00,False,year_month,TEXT,True,YYYY-MM
+dim_date,One calendar day,NB00,False,is_month_end,BOOLEAN,True,True at calendar month end
+dim_product,One product,NB00,True,product_id,TEXT,True,Internal product code
+dim_product,One product,NB00,False,product_name,TEXT,True,Product label
+dim_product,One product,NB00,False,min_amount_mxn,"NUMERIC(18,2)",True,Minimum principal MXN
+dim_product,One product,NB00,False,max_amount_mxn,"NUMERIC(18,2)",True,Maximum principal MXN
+dim_product,One product,NB00,False,min_term_months,INTEGER,True,Minimum term months
+dim_product,One product,NB00,False,max_term_months,INTEGER,True,Maximum term months
+dim_product,One product,NB00,False,min_annual_rate,DOUBLE PRECISION,True,Nominal annual rate fraction
+dim_product,One product,NB00,False,max_annual_rate,DOUBLE PRECISION,True,Nominal annual rate fraction
+dim_geography,One state,NB00,True,geography_id,TEXT,True,Internal synthetic geography code
+dim_geography,One state,NB00,False,state_name,TEXT,True,Mexican state name
+dim_geography,One state,NB00,False,country,TEXT,True,Country label
+dim_scenario,One scenario,NB00,True,scenario_id,TEXT,True,Scenario key
+dim_scenario,One scenario,NB00,False,scenario_name,TEXT,True,Scenario label
+dim_scenario,One scenario,NB00,False,pd_multiplier,DOUBLE PRECISION,True,Relative multiplier applied to baseline PD
+dim_scenario,One scenario,NB00,False,lgd_delta,DOUBLE PRECISION,True,Absolute change to LGD fraction
+dim_scenario,One scenario,NB00,False,unemployment_delta,DOUBLE PRECISION,True,Absolute change in unemployment rate
+dim_scenario,One scenario,NB00,False,policy_rate_delta,DOUBLE PRECISION,True,Absolute change in policy rate
+dim_customer,One borrower,NB01,True,customer_id,TEXT,True,Synthetic borrower identifier
+dim_customer,One borrower,NB01,False,customer_type,TEXT,True,PERSON or BUSINESS
+fact_loan,One originated loan,NB01,True,loan_id,TEXT,True,Unique synthetic loan identifier
+fact_loan,One originated loan,NB01,False,customer_id,TEXT,True,Borrower key
+fact_loan,One originated loan,NB01,False,product_id,TEXT,True,Product key
+fact_loan,One originated loan,NB01,False,geography_id,TEXT,True,Location at origination
+fact_loan,One originated loan,NB01,False,origination_date_key,INTEGER,True,Origination calendar key
+fact_loan,One originated loan,NB01,False,maturity_date,DATE,True,Contractual maturity may exceed cutoff
+fact_loan,One originated loan,NB01,False,principal_mxn,"NUMERIC(18,2)",True,Original disbursed principal
+fact_loan,One originated loan,NB01,False,term_months,INTEGER,True,Contractual term in months
+fact_loan,One originated loan,NB01,False,annual_rate,DOUBLE PRECISION,True,Nominal annual rate fraction
+fact_loan,One originated loan,NB01,False,monthly_income_mxn,"NUMERIC(18,2)",True,Monthly borrower income or business revenue at origination
+fact_loan,One originated loan,NB01,False,monthly_debt_payment_mxn,"NUMERIC(18,2)",True,Existing monthly debt payments before new loan
+fact_loan,One originated loan,NB01,False,origination_dti,DOUBLE PRECISION,True,Existing monthly debt payments divided by positive monthly income
+fact_loan,One originated loan,NB01,False,origination_score,INTEGER,True,Synthetic pre-loan score 300 to 850
+fact_monthly_performance,One loan per observed month-end,NB01,True,loan_id,TEXT,True,Loan identifier
+fact_monthly_performance,One loan per observed month-end,NB01,False,customer_id,TEXT,True,Borrower key copied from loan
+fact_monthly_performance,One loan per observed month-end,NB01,False,product_id,TEXT,True,Product key copied from loan
+fact_monthly_performance,One loan per observed month-end,NB01,False,geography_id,TEXT,True,Origination geography copied from loan
+fact_monthly_performance,One loan per observed month-end,NB01,False,origination_date_key,INTEGER,True,Origination key copied from loan
+fact_monthly_performance,One loan per observed month-end,NB01,True,reporting_date_key,INTEGER,True,Month-end calendar key
+fact_monthly_performance,One loan per observed month-end,NB01,False,months_on_book,INTEGER,True,Calendar month difference from origination; starts at 0
+fact_monthly_performance,One loan per observed month-end,NB01,False,opening_principal_mxn,"NUMERIC(18,2)",True,Prior closing principal; 0 before origination
+fact_monthly_performance,One loan per observed month-end,NB01,False,disbursement_mxn,"NUMERIC(18,2)",True,Principal disbursed in month
+fact_monthly_performance,One loan per observed month-end,NB01,False,principal_paid_mxn,"NUMERIC(18,2)",True,Principal collections in month
+fact_monthly_performance,One loan per observed month-end,NB01,False,interest_paid_mxn,"NUMERIC(18,2)",True,Interest cash collected in month
+fact_monthly_performance,One loan per observed month-end,NB01,False,principal_writeoff_mxn,"NUMERIC(18,2)",True,Principal written off in month
+fact_monthly_performance,One loan per observed month-end,NB01,False,closing_principal_mxn,"NUMERIC(18,2)",True,Closing outstanding principal
+fact_monthly_performance,One loan per observed month-end,NB01,False,dpd,INTEGER,True,Days past due at cutoff or just before writeoff
+fact_monthly_performance,One loan per observed month-end,NB01,False,ever_default,BOOLEAN,True,Whether first default has occurred by cutoff
+fact_monthly_performance,One loan per observed month-end,NB01,False,first_default_date,DATE,False,"Date first 90 DPD occurred, null until observed"
+fact_monthly_performance,One loan per observed month-end,NB01,False,loan_status,TEXT,True,"ACTIVE, PAID or WRITTEN_OFF"
+fact_macro_monthly,One national month-end,NB01,True,reporting_date_key,INTEGER,True,Month-end calendar key
+fact_macro_monthly,One national month-end,NB01,False,unemployment_rate,DOUBLE PRECISION,True,Synthetic unemployment rate fraction
+fact_macro_monthly,One national month-end,NB01,False,policy_rate,DOUBLE PRECISION,True,Synthetic annual policy rate fraction
+fact_macro_monthly,One national month-end,NB01,False,inflation_yoy,DOUBLE PRECISION,True,Synthetic annual inflation fraction; can be negative
+fact_risk_estimate,One loan/month/model version,NB03-NB04,True,loan_id,TEXT,True,Loan identifier
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,customer_id,TEXT,True,Borrower key copied from loan
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,product_id,TEXT,True,Product key copied from loan
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,geography_id,TEXT,True,Origination geography copied from loan
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,origination_date_key,INTEGER,True,Origination key copied from loan
+fact_risk_estimate,One loan/month/model version,NB03-NB04,True,reporting_date_key,INTEGER,True,Month-end scoring date
+fact_risk_estimate,One loan/month/model version,NB03-NB04,True,model_version,TEXT,True,Version of model bundle
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,pd_12m,DOUBLE PRECISION,True,Probability of first default within 12 months; conditional on not yet defaulted; 1 for already-defaulted exposures by convention
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,lgd,DOUBLE PRECISION,True,Loss fraction conditional on default
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,ead_mxn,"NUMERIC(18,2)",True,Closing principal proxy for exposure at default
+fact_risk_estimate,One loan/month/model version,NB03-NB04,False,expected_loss_mxn,"NUMERIC(18,2)",True,Undiscounted PD times LGD times EAD proxy
+fact_stress,One loan/month/model version/scenario,NB05,True,loan_id,TEXT,True,Loan identifier
+fact_stress,One loan/month/model version/scenario,NB05,False,customer_id,TEXT,True,Borrower key copied from loan
+fact_stress,One loan/month/model version/scenario,NB05,False,product_id,TEXT,True,Product key copied from loan
+fact_stress,One loan/month/model version/scenario,NB05,False,geography_id,TEXT,True,Origination geography copied from loan
+fact_stress,One loan/month/model version/scenario,NB05,False,origination_date_key,INTEGER,True,Origination key copied from loan
+fact_stress,One loan/month/model version/scenario,NB05,True,reporting_date_key,INTEGER,True,Month-end scoring date
+fact_stress,One loan/month/model version/scenario,NB05,True,model_version,TEXT,True,Baseline model bundle version
+fact_stress,One loan/month/model version/scenario,NB05,True,scenario_id,TEXT,True,Scenario key
+fact_stress,One loan/month/model version/scenario,NB05,False,pd_stress,DOUBLE PRECISION,True,Stressed PD fraction
+fact_stress,One loan/month/model version/scenario,NB05,False,lgd_stress,DOUBLE PRECISION,True,Stressed LGD fraction
+fact_stress,One loan/month/model version/scenario,NB05,False,ead_stress_mxn,"NUMERIC(18,2)",True,Stressed exposure proxy MXN
+fact_stress,One loan/month/model version/scenario,NB05,False,expected_loss_stress_mxn,"NUMERIC(18,2)",True,Scenario expected loss proxy MXN
