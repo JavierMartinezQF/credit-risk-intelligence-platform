@@ -1,7 +1,7 @@
 # NEXORA Financial — Credit Risk Intelligence Platform
 
 **Author:** Javier Martínez González | Javier Martínez QF  
-**Status:** v0.1.0 — architecture baseline, NB00 complete
+**Status:** v0.2.0 — Project architecture and synthetic credit portfolio generation completed.
 
 ## Business problem
 Design a reproducible credit risk analytics platform for a fictional Mexican fintech. The platform will combine synthetic loan-level origination and monthly performance, quantitative risk modeling, and Power BI reporting to support portfolio monitoring and scenario analysis.
