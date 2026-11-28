@@ -1,0 +1,25 @@
+{
+  "as_of_date": "2025-12-31",
+  "author": "Javier Martínez González",
+  "calendar_key_format": "YYYYMMDD",
+  "currency": "MXN",
+  "data_classification": "synthetic_only",
+  "default_dpd": 90,
+  "fictional_lender": "NEXORA Financial",
+  "money_rounding_decimals": 2,
+  "pd_horizon_months": 12,
+  "product_mix": {
+    "MICRO": 0.3,
+    "PAYROLL": 0.2,
+    "PERSONAL": 0.4,
+    "SME": 0.1
+  },
+  "project": "credit-risk-intelligence-platform",
+  "rates_unit": "decimal_fraction",
+  "reporting_frequency": "month_end",
+  "seed": 42,
+  "start_date": "2023-01-01",
+  "target_customers": 35000,
+  "target_loans": 50000,
+  "version": "0.1.0"
+}

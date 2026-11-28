@@ -1,0 +1,851 @@
+{
+  "dim_customer": {
+    "fields": [
+      {
+        "definition": "Synthetic borrower identifier",
+        "name": "customer_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "PERSON or BUSINESS",
+        "name": "customer_type",
+        "required": true,
+        "sql_type": "TEXT"
+      }
+    ],
+    "foreign_keys": [],
+    "grain": "One borrower",
+    "primary_key": [
+      "customer_id"
+    ],
+    "stage": "NB01"
+  },
+  "dim_date": {
+    "fields": [
+      {
+        "definition": "Calendar key YYYYMMDD",
+        "name": "date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Calendar day",
+        "name": "full_date",
+        "required": true,
+        "sql_type": "DATE"
+      },
+      {
+        "definition": "Calendar year",
+        "name": "year",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Month 1 to 12",
+        "name": "month",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Quarter 1 to 4",
+        "name": "quarter",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "YYYY-MM",
+        "name": "year_month",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "True at calendar month end",
+        "name": "is_month_end",
+        "required": true,
+        "sql_type": "BOOLEAN"
+      }
+    ],
+    "foreign_keys": [],
+    "grain": "One calendar day",
+    "primary_key": [
+      "date_key"
+    ],
+    "stage": "NB00"
+  },
+  "dim_geography": {
+    "fields": [
+      {
+        "definition": "Internal synthetic geography code",
+        "name": "geography_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Mexican state name",
+        "name": "state_name",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Country label",
+        "name": "country",
+        "required": true,
+        "sql_type": "TEXT"
+      }
+    ],
+    "foreign_keys": [],
+    "grain": "One state",
+    "primary_key": [
+      "geography_id"
+    ],
+    "stage": "NB00"
+  },
+  "dim_product": {
+    "fields": [
+      {
+        "definition": "Internal product code",
+        "name": "product_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Product label",
+        "name": "product_name",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Minimum principal MXN",
+        "name": "min_amount_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Maximum principal MXN",
+        "name": "max_amount_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Minimum term months",
+        "name": "min_term_months",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Maximum term months",
+        "name": "max_term_months",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Nominal annual rate fraction",
+        "name": "min_annual_rate",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Nominal annual rate fraction",
+        "name": "max_annual_rate",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      }
+    ],
+    "foreign_keys": [],
+    "grain": "One product",
+    "primary_key": [
+      "product_id"
+    ],
+    "stage": "NB00"
+  },
+  "dim_scenario": {
+    "fields": [
+      {
+        "definition": "Scenario key",
+        "name": "scenario_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Scenario label",
+        "name": "scenario_name",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Relative multiplier applied to baseline PD",
+        "name": "pd_multiplier",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Absolute change to LGD fraction",
+        "name": "lgd_delta",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Absolute change in unemployment rate",
+        "name": "unemployment_delta",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Absolute change in policy rate",
+        "name": "policy_rate_delta",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      }
+    ],
+    "foreign_keys": [],
+    "grain": "One scenario",
+    "primary_key": [
+      "scenario_id"
+    ],
+    "stage": "NB00"
+  },
+  "fact_loan": {
+    "fields": [
+      {
+        "definition": "Unique synthetic loan identifier",
+        "name": "loan_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Borrower key",
+        "name": "customer_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Product key",
+        "name": "product_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Location at origination",
+        "name": "geography_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Origination calendar key",
+        "name": "origination_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Contractual maturity may exceed cutoff",
+        "name": "maturity_date",
+        "required": true,
+        "sql_type": "DATE"
+      },
+      {
+        "definition": "Original disbursed principal",
+        "name": "principal_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Contractual term in months",
+        "name": "term_months",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Nominal annual rate fraction",
+        "name": "annual_rate",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Monthly borrower income or business revenue at origination",
+        "name": "monthly_income_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Existing monthly debt payments before new loan",
+        "name": "monthly_debt_payment_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Existing monthly debt payments divided by positive monthly income",
+        "name": "origination_dti",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Synthetic pre-loan score 300 to 850",
+        "name": "origination_score",
+        "required": true,
+        "sql_type": "INTEGER"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "references_columns": [
+          "customer_id"
+        ],
+        "references_table": "dim_customer"
+      },
+      {
+        "columns": [
+          "product_id"
+        ],
+        "references_columns": [
+          "product_id"
+        ],
+        "references_table": "dim_product"
+      },
+      {
+        "columns": [
+          "geography_id"
+        ],
+        "references_columns": [
+          "geography_id"
+        ],
+        "references_table": "dim_geography"
+      },
+      {
+        "columns": [
+          "origination_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      }
+    ],
+    "grain": "One originated loan",
+    "primary_key": [
+      "loan_id"
+    ],
+    "stage": "NB01"
+  },
+  "fact_macro_monthly": {
+    "fields": [
+      {
+        "definition": "Month-end calendar key",
+        "name": "reporting_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Synthetic unemployment rate fraction",
+        "name": "unemployment_rate",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Synthetic annual policy rate fraction",
+        "name": "policy_rate",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Synthetic annual inflation fraction; can be negative",
+        "name": "inflation_yoy",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "reporting_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      }
+    ],
+    "grain": "One national month-end",
+    "primary_key": [
+      "reporting_date_key"
+    ],
+    "stage": "NB01"
+  },
+  "fact_monthly_performance": {
+    "fields": [
+      {
+        "definition": "Loan identifier",
+        "name": "loan_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Borrower key copied from loan",
+        "name": "customer_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Product key copied from loan",
+        "name": "product_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Origination geography copied from loan",
+        "name": "geography_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Origination key copied from loan",
+        "name": "origination_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Month-end calendar key",
+        "name": "reporting_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Calendar month difference from origination; starts at 0",
+        "name": "months_on_book",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Prior closing principal; 0 before origination",
+        "name": "opening_principal_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Principal disbursed in month",
+        "name": "disbursement_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Principal collections in month",
+        "name": "principal_paid_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Interest cash collected in month",
+        "name": "interest_paid_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Principal written off in month",
+        "name": "principal_writeoff_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Closing outstanding principal",
+        "name": "closing_principal_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Days past due at cutoff or just before writeoff",
+        "name": "dpd",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Whether first default has occurred by cutoff",
+        "name": "ever_default",
+        "required": true,
+        "sql_type": "BOOLEAN"
+      },
+      {
+        "definition": "Date first 90 DPD occurred, null until observed",
+        "name": "first_default_date",
+        "required": false,
+        "sql_type": "DATE"
+      },
+      {
+        "definition": "ACTIVE, PAID or WRITTEN_OFF",
+        "name": "loan_status",
+        "required": true,
+        "sql_type": "TEXT"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "references_columns": [
+          "customer_id"
+        ],
+        "references_table": "dim_customer"
+      },
+      {
+        "columns": [
+          "product_id"
+        ],
+        "references_columns": [
+          "product_id"
+        ],
+        "references_table": "dim_product"
+      },
+      {
+        "columns": [
+          "geography_id"
+        ],
+        "references_columns": [
+          "geography_id"
+        ],
+        "references_table": "dim_geography"
+      },
+      {
+        "columns": [
+          "origination_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      },
+      {
+        "columns": [
+          "loan_id"
+        ],
+        "references_columns": [
+          "loan_id"
+        ],
+        "references_table": "fact_loan"
+      },
+      {
+        "columns": [
+          "reporting_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      }
+    ],
+    "grain": "One loan per observed month-end",
+    "primary_key": [
+      "loan_id",
+      "reporting_date_key"
+    ],
+    "stage": "NB01"
+  },
+  "fact_risk_estimate": {
+    "fields": [
+      {
+        "definition": "Loan identifier",
+        "name": "loan_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Borrower key copied from loan",
+        "name": "customer_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Product key copied from loan",
+        "name": "product_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Origination geography copied from loan",
+        "name": "geography_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Origination key copied from loan",
+        "name": "origination_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Month-end scoring date",
+        "name": "reporting_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Version of model bundle",
+        "name": "model_version",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Probability of first default within 12 months; conditional on not yet defaulted; 1 for already-defaulted exposures by convention",
+        "name": "pd_12m",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Loss fraction conditional on default",
+        "name": "lgd",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Closing principal proxy for exposure at default",
+        "name": "ead_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Undiscounted PD times LGD times EAD proxy",
+        "name": "expected_loss_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "references_columns": [
+          "customer_id"
+        ],
+        "references_table": "dim_customer"
+      },
+      {
+        "columns": [
+          "product_id"
+        ],
+        "references_columns": [
+          "product_id"
+        ],
+        "references_table": "dim_product"
+      },
+      {
+        "columns": [
+          "geography_id"
+        ],
+        "references_columns": [
+          "geography_id"
+        ],
+        "references_table": "dim_geography"
+      },
+      {
+        "columns": [
+          "origination_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      },
+      {
+        "columns": [
+          "loan_id"
+        ],
+        "references_columns": [
+          "loan_id"
+        ],
+        "references_table": "fact_loan"
+      },
+      {
+        "columns": [
+          "reporting_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      },
+      {
+        "columns": [
+          "loan_id",
+          "reporting_date_key"
+        ],
+        "references_columns": [
+          "loan_id",
+          "reporting_date_key"
+        ],
+        "references_table": "fact_monthly_performance"
+      }
+    ],
+    "grain": "One loan/month/model version",
+    "primary_key": [
+      "loan_id",
+      "reporting_date_key",
+      "model_version"
+    ],
+    "stage": "NB03-NB04"
+  },
+  "fact_stress": {
+    "fields": [
+      {
+        "definition": "Loan identifier",
+        "name": "loan_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Borrower key copied from loan",
+        "name": "customer_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Product key copied from loan",
+        "name": "product_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Origination geography copied from loan",
+        "name": "geography_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Origination key copied from loan",
+        "name": "origination_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Month-end scoring date",
+        "name": "reporting_date_key",
+        "required": true,
+        "sql_type": "INTEGER"
+      },
+      {
+        "definition": "Baseline model bundle version",
+        "name": "model_version",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Scenario key",
+        "name": "scenario_id",
+        "required": true,
+        "sql_type": "TEXT"
+      },
+      {
+        "definition": "Stressed PD fraction",
+        "name": "pd_stress",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Stressed LGD fraction",
+        "name": "lgd_stress",
+        "required": true,
+        "sql_type": "DOUBLE PRECISION"
+      },
+      {
+        "definition": "Stressed exposure proxy MXN",
+        "name": "ead_stress_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      },
+      {
+        "definition": "Scenario expected loss proxy MXN",
+        "name": "expected_loss_stress_mxn",
+        "required": true,
+        "sql_type": "NUMERIC(18,2)"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "customer_id"
+        ],
+        "references_columns": [
+          "customer_id"
+        ],
+        "references_table": "dim_customer"
+      },
+      {
+        "columns": [
+          "product_id"
+        ],
+        "references_columns": [
+          "product_id"
+        ],
+        "references_table": "dim_product"
+      },
+      {
+        "columns": [
+          "geography_id"
+        ],
+        "references_columns": [
+          "geography_id"
+        ],
+        "references_table": "dim_geography"
+      },
+      {
+        "columns": [
+          "origination_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      },
+      {
+        "columns": [
+          "loan_id"
+        ],
+        "references_columns": [
+          "loan_id"
+        ],
+        "references_table": "fact_loan"
+      },
+      {
+        "columns": [
+          "reporting_date_key"
+        ],
+        "references_columns": [
+          "date_key"
+        ],
+        "references_table": "dim_date"
+      },
+      {
+        "columns": [
+          "scenario_id"
+        ],
+        "references_columns": [
+          "scenario_id"
+        ],
+        "references_table": "dim_scenario"
+      },
+      {
+        "columns": [
+          "loan_id",
+          "reporting_date_key",
+          "model_version"
+        ],
+        "references_columns": [
+          "loan_id",
+          "reporting_date_key",
+          "model_version"
+        ],
+        "references_table": "fact_risk_estimate"
+      }
+    ],
+    "grain": "One loan/month/model version/scenario",
+    "primary_key": [
+      "loan_id",
+      "reporting_date_key",
+      "model_version",
+      "scenario_id"
+    ],
+    "stage": "NB05"
+  }
+}

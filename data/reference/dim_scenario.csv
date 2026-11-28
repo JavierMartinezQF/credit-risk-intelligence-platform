@@ -1,0 +1,6 @@
+scenario_id,scenario_name,pd_multiplier,lgd_delta,unemployment_delta,policy_rate_delta
+BASE,Baseline,1.0,0.0,0.0,0.0
+UPSIDE,Upside,0.8,-0.03,-0.005,-0.01
+MILD,Mild stress,1.25,0.03,0.01,0.01
+SEVERE,Severe stress,1.75,0.1,0.03,0.025
+EXTREME,Extreme stress,2.5,0.2,0.05,0.04
