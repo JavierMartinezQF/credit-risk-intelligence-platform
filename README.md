@@ -1,7 +1,7 @@
 # NEXORA Financial — Credit Risk Intelligence Platform
 
 **Author:** Javier Martínez González | Javier Martínez QF  
-**Status:** v0.2.0 — Project architecture and synthetic credit portfolio generation completed.
+**Status:** v0.3.0 — Exploratory data analysis and portfolio risk analytics completed. Power BI implementation pending.
 
 ## Business problem
 Design a reproducible credit risk analytics platform for a fictional Mexican fintech. The platform will combine synthetic loan-level origination and monthly performance, quantitative risk modeling, and Power BI reporting to support portfolio monitoring and scenario analysis.
@@ -62,6 +62,15 @@ See [architecture](docs/architecture.md), [data dictionary](docs/data_dictionary
 
 The synthetic portfolio generator is available in [Notebook 01](notebooks/01_Synthetic_Credit_Data_Generation.ipynb). See [methodology and reproduction instructions](docs/nb01_methodology.md) and the [reference validation report](reports/nb01_validation.json). Full-scale reference run: 35,000 borrowers, 50,000 loans, 588,777 month-end snapshots and 61 passed integrity checks. CSV tested; optional Parquet not tested in the reference environment. All data are synthetic. NB02 and subsequent model stages remain pending.
 
+
+| Metric | Value |
+|---|---:|
+| Outstanding principal at 2025-12-31 | MXN 920,112,476.91 |
+| Balance-weighted 90+ DPD | 2.60% |
+| Active loans | 25,437 |
+| Observed defaults (full history) | 5,315 |
+| Exposure Gini (active borrowers) | 0.6038 |
+| Mature-cohort observed 12-MOB default | 11.25% |
 
 ## Disclaimer
 Educational research and portfolio demonstration only. Not a production lending, accounting, investment or regulatory system. No reuse license has been selected yet.
